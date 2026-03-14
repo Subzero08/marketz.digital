@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Раскраска по номерам</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Генератор раскраски по номерам</h1>
+      <p class="description">
+        Загрузите любую картинку — приложение упростит палитру, разобьёт изображение на
+        ячейки и проставит номер цвета в каждой области.
+      </p>
+
+      <section class="controls">
+        <label class="file-input">
+          <span>Выберите изображение</span>
+          <input id="imageInput" type="file" accept="image/*" />
+        </label>
+
+        <label>
+          Количество цветов
+          <input id="colorCount" type="range" min="4" max="24" value="10" />
+          <output id="colorCountValue">10</output>
+        </label>
+
+        <label>
+          Размер ячейки
+          <input id="cellSize" type="range" min="6" max="24" value="12" />
+          <output id="cellSizeValue">12</output>
+        </label>
+
+        <button id="processButton" type="button" disabled>Преобразовать</button>
+      </section>
+
+      <section class="results">
+        <div>
+          <h2>Результат</h2>
+          <canvas id="outputCanvas" width="800" height="600"></canvas>
+          <button id="downloadButton" type="button" disabled>Скачать PNG</button>
+        </div>
+        <aside>
+          <h2>Легенда цветов</h2>
+          <ol id="legend"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
